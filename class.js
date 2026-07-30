@@ -263,3 +263,70 @@ class Cat {
 const cat = new Cat('tom', 'cartoon')
 cat.callCat = 'meaw'
 console.log(cat.callCat)
+
+// Getters and Setters exercise
+// Create a class UserProfile that encapsulates a user's profile information.
+// This class should have fields for username, email, and birthdate. Use getters and setters when creating these fields. Use setters to validate that the username is a non-empty string, the email includes an '@' symbol, and the birthdate is a valid date string.
+// If the username is an empty string or not a string - throw an error with the message of 'Invalid username.'
+// If the email does not include a @ character - throw an error with the message of 'Invalid email.'
+// If the birthdate is not a valid date string, throw an error with the message of 'Invalid birthdate.' - Note that the valid expected date string format is YYYY-MM-DD . For example, '1990-12-31' is a valid date string.
+// Make sure to also use the setters that you write (with the implemented validations) in the constructor function of the class, so it also validates the fields when the object is initially created from the class (i.e., when the constructor function is initially executed).
+class UserProfile {
+
+    constructor(name, email, birthdate) {
+        this.username = name
+        this.email = email
+        this.birthdate = birthdate
+    }
+
+    set username(name) {
+        const regex = /^[A-Za-z]+$/;
+
+        if (
+            typeof name !== "string" ||
+            name.trim() === "" ||
+            !regex.test(name)
+        ) {
+            throw new Error("Invalid username.");
+        }
+        this._username = name
+    }
+
+    get username() {
+        return this._username
+    }
+
+    set email(email) {
+        if (!email.includes("@")) {
+            throw new Error("Invalid email.");
+        }
+
+        this._email = email
+    }
+
+    get email() {
+        return this._email
+    }
+
+    set birthdate(birthdate) {
+
+        const regex = /^\d{4}-\d{2}-\d{2}$/;
+
+        if (
+            typeof birthdate !== "string" ||
+            !regex.test(birthdate) ||
+            isNaN(new Date(birthdate).getTime())
+        ) {
+            throw new Error("Invalid birthdate.");
+        }
+
+        this._birthdate = birthdate
+    }
+
+    get birthdate() {
+        return this._birthdate
+    }
+}
+
+
+// Note - the Udemy IDE does not run the latest version of JavaScript, so you will be unable to use private fields. Instead, you can have fields that start with an underscore.
