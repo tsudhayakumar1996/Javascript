@@ -162,24 +162,104 @@ class ArrayUtils {
 //----------------------------------------------------------------------------//
 // getters
 class Square {
-    constructor(side) {
-        this.side = side
-        this.area = this.side ** 2
+
+    static allowedColors = new Set(["red", "green", "blue"])
+
+    constructor(side, color) {
+        this.setSide(side)
+        this.setColor(color)
+    }
+
+    setSide(side) {
+        if(side < 0) throw new Error("Side cannot be negative value")
+        else this._side = side
+    }
+
+    setColor(color) {
+        if(Square.allowedColors.has(color)) this._color = color
+        else throw new Error("Provided color is not allowed")
     }
 
     areaByMethod() {
         return this.side ** 2
     }
 
-    get areaAsGetter() { // it is a function but get use as a property
-        return this.side ** 2
+    // getters
+    get color() {
+        return this._color
+    }
+
+    get side() {
+        return this._side
+    }
+
+    // setters
+    set color(color) {
+        this.setColor(color)
+    }
+
+    set side(side) {
+        this.setSide(side)
     }
 }
 
-const square = new Square(5)
+const square = new Square(5, "red")
 console.log(square.side) // 5
-square.side = 10
+console.log(square._side) // 5
+square.side = 10 // calls side(10)
 console.log(square.side) // 10
-console.log(square.area) // 25 instead of 100
-console.log(square.areaByMethod()) // 100 as expected, but here it looks like method calling
-console.log(square.areaAsGetter) // 100 by prefix the function with get that function can be used as a property on the instance created by class
+console.log(square._side) // 10
+square.color = "red" // Uncaught Error: Provided color is not allowed
+
+// practice
+class User {
+    constructor(fName, lName) {
+        this._fName = fName
+        this._lName = lName
+    }
+
+    set name(fullName) {
+        const [fName, lName] = fullName.split(" ")
+        this._fName = fName
+        this._lName = lName
+    }
+
+    get name() {
+        return this._fName + this._lName
+    }
+}
+
+const user = new User("udhay", "kumar")
+console.log(user.name) // udhay kumar
+user.name = "Raju T" 
+console.log(user.name) // Raju T
+
+//----------------------------------------------------------------------------//
+// private and public fields
+
+class Cat {
+    static numOfCats = 0
+    // public
+    name
+    breed
+    numLegs = 4
+    hasTail = true
+    // private
+    #callCat
+    constructor(name, breed) {
+        this.name = name
+        this.breed = breed
+    }
+
+    set callCat(callingWord) {
+        this.#callCat = callingWord
+    }
+
+    get callCat() {
+        return this.#callCat
+    }
+}
+
+const cat = new Cat('tom', 'cartoon')
+cat.callCat = 'meaw'
+console.log(cat.callCat)
