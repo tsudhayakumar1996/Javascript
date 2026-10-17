@@ -280,15 +280,11 @@ class UserProfile {
     }
 
     set username(name) {
-        const regex = /^[A-Za-z]+$/;
 
-        if (
-            typeof name !== "string" ||
-            name.trim() === "" ||
-            !regex.test(name)
-        ) {
+        if (typeof name !== "string" || name.trim() === "") {
             throw new Error("Invalid username.");
         }
+
         this._username = name
     }
 
@@ -297,7 +293,7 @@ class UserProfile {
     }
 
     set email(email) {
-        if (!email.includes("@")) {
+        if (typeof email !== "string" || !email.includes("@")) {
             throw new Error("Invalid email.");
         }
 
@@ -310,12 +306,13 @@ class UserProfile {
 
     set birthdate(birthdate) {
 
-        const regex = /^\d{4}-\d{2}-\d{2}$/;
+        const [year, month, day] = birthdate.split("-").map(Number);
+        const date = new Date(birthdate);
 
         if (
-            typeof birthdate !== "string" ||
-            !regex.test(birthdate) ||
-            isNaN(new Date(birthdate).getTime())
+            date.getFullYear() !== year ||
+            date.getMonth() + 1 !== month ||
+            date.getDate() !== day
         ) {
             throw new Error("Invalid birthdate.");
         }
