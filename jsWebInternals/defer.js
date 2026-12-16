@@ -1,0 +1,1 @@
+console.log('3: defer.js', document.getElementById('msg'));
