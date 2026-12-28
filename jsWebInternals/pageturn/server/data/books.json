@@ -1,0 +1,14 @@
+[
+  { "id": 1,  "title": "The Silent Harbor",      "author": "Mira Kale",      "genre": "Mystery",   "price": 349, "stock": 12, "rating": 4.3, "year": 2019, "isbn": "978-1-4028-9462-6" },
+  { "id": 2,  "title": "Clockwork Monsoon",      "author": "Arun Das",       "genre": "Fantasy",   "price": 499, "stock": 4,  "rating": 4.6, "year": 2021, "isbn": "978-0-3064-0615-7" },
+  { "id": 3,  "title": "Notes from a Lighthouse","author": "Lena Ortiz",     "genre": "Memoir",    "price": 299, "stock": 0,  "rating": 4.1, "year": 2017, "isbn": "978-1-8616-9741-3" },
+  { "id": 4,  "title": "Patterns of the Tide",   "author": "Kofi Mensah",    "genre": "Science",   "price": 599, "stock": 7,  "rating": 4.4, "year": 2020, "isbn": "978-0-1404-4913-6" },
+  { "id": 5,  "title": "The Last Paper Kite",    "author": "Sana Iqbal",     "genre": "Fiction",   "price": 279, "stock": 20, "rating": 3.9, "year": 2015, "isbn": "978-0-7432-7356-5" },
+  { "id": 6,  "title": "Engines of Morning",     "author": "Tom Reyes",      "genre": "Sci-Fi",    "price": 449, "stock": 3,  "rating": 4.7, "year": 2022, "isbn": "978-0-5534-1802-6" },
+  { "id": 7,  "title": "A Garden in Winter",     "author": "Priya Menon",    "genre": "Fiction",   "price": 319, "stock": 9,  "rating": 4.0, "year": 2018, "isbn": "978-0-0623-1500-7" },
+  { "id": 8,  "title": "Code of the Quiet City", "author": "Jonas Berg",     "genre": "Mystery",   "price": 389, "stock": 15, "rating": 4.2, "year": 2023, "isbn": "978-1-5011-2701-8" },
+  { "id": 9,  "title": "Small Habits, Big Days", "author": "Ana Costa",      "genre": "Self-help", "price": 259, "stock": 30, "rating": 3.8, "year": 2016, "isbn": "978-0-7352-1129-2" },
+  { "id": 10, "title": "Rivers of Glass",        "author": "Ravi Nair",      "genre": "Fantasy",   "price": 529, "stock": 1,  "rating": 4.8, "year": 2024, "isbn": "978-0-3165-6950-6" },
+  { "id": 11, "title": "How Bridges Stand",      "author": "Elise Fournier", "genre": "Science",   "price": 649, "stock": 5,  "rating": 4.5, "year": 2019, "isbn": "978-0-3933-5462-9" },
+  { "id": 12, "title": "The Map Maker's Son",    "author": "Daniel Okafor",  "genre": "Fiction",   "price": 339, "stock": 0,  "rating": 4.1, "year": 2020, "isbn": "978-1-2500-8045-1" }
+]

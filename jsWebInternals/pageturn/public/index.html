@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PageTurn</title>
+  <link rel="stylesheet" href="/css/styles.css">
+
+  <!-- 1. devlog: a tiny helper that logs with a timestamp (normal script) -->
+  <script src="/js/devlog.js"></script>
+
+  <!-- 2. theme: runs BEFORE the page is shown, so there is no white flash (normal inline script) -->
+  <script>
+    devlog('theme (inline, head)   readyState=' + document.readyState);
+    document.documentElement.dataset.theme = localStorage.getItem('pt-theme') || 'light';
+  </script>
+
+  <!-- 3. store config -->
+  <script type="module" src="/js/config.js?delay=2000"></script>
+
+  <!-- 4. the app itself -->
+  <script type="module" src="/js/app.js"></script>
+
+  <!-- 5. analytics: independent, slow third-party script -->
+  <script async src="/js/analytics.js?delay=2000"></script>
+</head>
+<body>
+  <div id="splash">📚 Loading PageTurn…</div>
+
+  <header>
+    <h1 id="store-name">PageTurn</h1>
+    <nav>
+      <span id="cart-badge">🛒 0</span>
+      <button id="theme-toggle">Toggle theme</button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <p id="catalog-status">The catalog will appear here (we build it in topic #4).</p>
+  </main>
+
+  <!-- 6. a normal inline script at the end of body -->
+  <script>
+    devlog('inline (end of body)    readyState=' + document.readyState);
+  </script>
+</body>
+</html>
