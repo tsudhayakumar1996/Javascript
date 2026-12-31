@@ -1,4 +1,5 @@
-import {PAGETURN_CONFIG} from "../js/config.js"
+import {PAGETURN_CONFIG} from "./config.js"
+import './search.js';
 
 // PageTurn app (module)
 devlog('app.js (module)         readyState=' + document.readyState);
@@ -16,6 +17,12 @@ document.getElementById('theme-toggle').addEventListener('click', () => {
 
 // ── Page lifecycle events ──
 document.addEventListener('DOMContentLoaded', () => devlog('DOMContentLoaded'));
-window.addEventListener('load', () => devlog('load'));
+window.addEventListener('load', () => {
+  document.getElementById('splash').classList.add('hidden');
+  devlog('load')
+});
 
-document.getElementById('splash').classList.add('hidden');
+console.log(deferConst)
+console.log(deferLet)
+console.log(deferVar) 
+console.log(deferFunction)

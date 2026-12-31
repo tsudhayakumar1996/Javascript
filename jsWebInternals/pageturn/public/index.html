@@ -14,8 +14,9 @@
     document.documentElement.dataset.theme = localStorage.getItem('pt-theme') || 'light';
   </script>
 
-  <!-- 3. store config -->
-  <script type="module" src="/js/config.js"></script>
+  <script defer src="/js/defer.js" />
+
+  </script>
 
   <!-- 4. the app itself -->
   <script type="module" src="/js/app.js"></script>
@@ -29,6 +30,7 @@
   <header>
     <h1 id="store-name">PageTurn</h1>
     <nav>
+      <input id="search" type="search" placeholder="Search Books..." />
       <span id="cart-badge">🛒 0</span>
       <button id="theme-toggle">Toggle theme</button>
     </nav>
